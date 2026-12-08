@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    >
+    <meta name="theme-color" content="#19152e">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./splash.css">
+    <title>Split Vote</title>
+    <script type="module" src="./splash.js"></script>
+  </head>
+  <body>
+    <main class="feed">
+      <header class="feed-header">
+        <span class="split-mark" aria-hidden="true"></span>
+        <time id="feed-date" class="mono"></time>
+      </header>
+      <div class="poster feed-poster">
+        <div class="poster-side poster-sun"></div>
+        <div class="poster-side poster-moon"></div>
+        <div class="orbit orbit-outside"></div>
+        <div class="orbit orbit-inside"></div>
+        <div class="poster-track poster-track-sun"></div>
+        <div class="poster-track poster-track-moon"></div>
+        <span class="poster-symbol sun-symbol" aria-hidden="true"></span>
+        <span class="poster-symbol moon-symbol" aria-hidden="true"></span>
+        <h1>Split Vote<span aria-hidden="true">.</span></h1>
+      </div>
+
+      <div class="feed-community">
+        <section
+          class="standings"
+          id="feed-standings"
+          aria-label="Faction standings"
+        >
+          <div class="standings-heading mono">
+            <span class="live-label"
+              ><i aria-hidden="true"></i>
+              <span data-split-label>Live split</span></span
+            >
+            <span data-player-count></span>
+          </div>
+          <div class="tug" aria-hidden="true">
+            <span data-tug-fill></span><i></i>
+          </div>
+          <div class="standings-scores mono">
+            <span class="sun-text"
+              ><i class="sun-symbol" aria-hidden="true"></i>
+              Sun <b data-sun>–</b></span
+            >
+            <span class="moon-text"
+              ><i class="moon-symbol" aria-hidden="true"></i>
+              Moon <b data-moon>–</b></span
+            >
+          </div>
+          <p class="standing-note">
+            <span data-standing-note></span
+            ><strong data-underdog hidden></strong>
+          </p>
+        </section>
+        <section
+          class="feed-stakes"
+          id="feed-stakes"
+          aria-label="Tomorrow’s stakes"
+        >
+          <p><strong class="sun-text">Sun wins</strong> Mirror tiles</p>
+          <p><strong class="moon-text">Moon wins</strong> Darkness</p>
+        </section>
+        <p class="feed-winner" id="feed-winner" role="status">
+          Loading today’s split…
+        </p>
+      </div>
+
+      <div class="feed-actions">
+        <button class="primary" type="button" id="feed-play" disabled>
+          <b id="feed-label">Pick a side</b><span aria-hidden="true">↗</span>
+        </button>
+        <button class="text-button" type="button" id="feed-watch" hidden>
+          Watch standings
+        </button>
+      </div>
+    </main>
+  </body>
+</html>

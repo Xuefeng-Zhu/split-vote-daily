@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    >
+    <meta name="theme-color" content="#17132b">
+    <meta
+      name="description"
+      content="A daily circuit puzzle with two exits. The gate you light is the side you back."
+    >
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./style.css">
+    <title>Split Vote (分歧点)</title>
+    <script type="module" src="./game.js"></script>
+  </head>
+  <body>
+    <main class="game" id="game">
+      <header class="masthead">
+        <span class="masthead-name">
+          <span class="split-mark" aria-hidden="true"></span>
+          <canvas
+            id="masthead-glyphs"
+            width="120"
+            height="40"
+            role="img"
+            aria-label="分歧点"
+            lang="zh"
+            >分歧点</canvas
+          >
+          <span id="masthead-name" hidden>Split Vote</span>
+        </span>
+        <div class="masthead-tools">
+          <time id="day" class="mono"></time>
+          <button
+            class="sound-button mono"
+            id="sound"
+            type="button"
+            aria-label="Mute sound"
+            aria-pressed="false"
+          ></button>
+        </div>
+      </header>
+
+      <section class="screen start" id="start" aria-labelledby="title">
+        <h1 id="title">Split Vote<span aria-hidden="true">.</span></h1>
+        <div class="poster" aria-hidden="true">
+          <div class="poster-side poster-sun"></div>
+          <div class="poster-side poster-moon"></div>
+          <div class="orbit orbit-outside"></div>
+          <div class="orbit orbit-inside"></div>
+          <div class="poster-track poster-track-sun"></div>
+          <div class="poster-track poster-track-moon"></div>
+          <div class="poster-core"><span class="poster-disc"></span></div>
+          <span class="poster-symbol sun-symbol"></span>
+          <span class="poster-symbol moon-symbol"></span>
+          <span class="poster-label poster-label-sun mono">SUN</span>
+          <span class="poster-label poster-label-moon mono">MOON</span>
+        </div>
+        <p class="intro">Turn tiles. Light a gate to vote in 45 seconds.</p>
+        <div class="route-cards">
+          <article class="route-card route-sun">
+            <h2>
+              <i class="sun-symbol" aria-hidden="true"></i>
+              Sun <span>Short route</span>
+            </h2>
+            <p class="route-stats mono" data-route="sun"></p>
+            <p class="route-stakes">
+              <strong>If Sun wins</strong>
+              Two mirror tiles turn left tomorrow.
+            </p>
+          </article>
+          <article class="route-card route-moon">
+            <h2>
+              <i class="moon-symbol" aria-hidden="true"></i>
+              Moon <span>Long route</span>
+            </h2>
+            <p class="route-stats mono" data-route="moon"></p>
+            <p class="route-stakes">
+              <strong>If Moon wins</strong>
+              Only tiles near the light show tomorrow.
+            </p>
+          </article>
+        </div>
+        <p class="twist" id="start-twist"></p>
+        <div data-standings="start"></div>
+        <details class="recent" data-recent hidden>
+          <summary>Recent votes</summary>
+          <ul></ul>
+        </details>
+        <div class="start-actions">
+          <p class="streak" id="start-streak"></p>
+          <button class="primary" type="button" id="start-button" disabled>
+            <b id="start-label">Play today</b> <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen play" id="play" aria-label="Daily circuit" hidden>
+        <div class="play-header">
+          <h1 id="play-title" tabindex="-1">The circuit</h1>
+          <div class="counters mono">
+            <span><b id="moves">0</b> moves used</span>
+            <span><b id="clock">0:45</b> left</span>
+          </div>
+        </div>
+        <p class="twist play-twist" id="play-twist"></p>
+        <div class="play-routes">
+          <span class="route-sun mono"
+            ><i class="sun-symbol" aria-hidden="true"></i>
+            Sun <b data-play-route="sun"></b></span
+          >
+          <span class="route-moon mono"
+            ><i class="moon-symbol" aria-hidden="true"></i>
+            Moon <b data-play-route="moon"></b></span
+          >
+        </div>
+        <div class="circuit" id="circuit">
+          <div class="gate-rail" id="gates" aria-hidden="true">
+            <span class="gate gate-sun"
+              ><i class="sun-symbol" aria-hidden="true"></i
+              ><span class="gate-name">Sun</span></span
+            >
+            <span class="gate gate-moon"
+              ><i class="moon-symbol" aria-hidden="true"></i
+              ><span class="gate-name">Moon</span></span
+            >
+          </div>
+          <section
+            class="board"
+            id="board"
+            aria-label="5 by 5 circuit board"
+          ></section>
+          <div class="source mono"><i aria-hidden="true"></i> Source</div>
+        </div>
+        <div class="play-footer">
+          <div data-standings="play"></div>
+        </div>
+      </section>
+
+      <section
+        class="screen result"
+        id="result"
+        aria-labelledby="result-title"
+        hidden
+      >
+        <article class="result-card" id="result-card">
+          <div class="result-top">
+            <div
+              class="celebration"
+              id="celebration"
+              aria-hidden="true"
+              hidden
+            ></div>
+            <div class="result-orbit" aria-hidden="true">
+              <span id="result-symbol"></span>
+            </div>
+            <p class="result-kicker mono" id="result-kicker"></p>
+            <h1 id="result-title" tabindex="-1">Your result</h1>
+            <p class="result-score">
+              <strong id="score"></strong> <span class="mono">pts</span>
+            </p>
+            <p class="result-details mono" id="result-details"></p>
+            <p class="result-bonuses mono" id="result-bonuses" hidden></p>
+          </div>
+          <div class="result-bottom">
+            <div data-standings="result"></div>
+            <p class="streak result-streak" id="result-streak"></p>
+            <button class="primary" id="share-button" type="button">
+              Post to comments <span aria-hidden="true">↗</span>
+            </button>
+            <p class="share-status" id="share-status" role="status">
+              Post your spoiler-free result as yourself.
+            </p>
+            <button class="text-button" id="join" type="button" hidden></button>
+            <button class="text-button" id="result-back" type="button" hidden>
+              View final split
+            </button>
+            <textarea
+              id="share-fallback"
+              readonly
+              rows="2"
+              aria-label="Text to copy into the comments"
+              hidden
+            ></textarea>
+          </div>
+        </article>
+      </section>
+      <section
+        class="screen archive"
+        id="archive"
+        aria-labelledby="archive-title"
+        hidden
+      >
+        <div class="result-card" id="archive-card">
+          <div class="result-top">
+            <div class="result-orbit" aria-hidden="true">
+              <span id="archive-symbol"></span>
+            </div>
+            <p class="result-kicker mono">Final split</p>
+            <h1 id="archive-title" tabindex="-1">Final split</h1>
+            <p class="result-details" id="archive-note"></p>
+          </div>
+          <div class="result-bottom">
+            <div data-standings="archive"></div>
+            <details class="recent" data-recent hidden>
+              <summary>Recent votes</summary>
+              <ul></ul>
+            </details>
+            <button class="primary" id="today-button" type="button" hidden>
+              Go to today’s Split Vote <span aria-hidden="true">↗</span>
+            </button>
+            <button
+              class="text-button"
+              id="archive-result"
+              type="button"
+              hidden
+            >
+              See your result
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="game-message" id="game-message" hidden>
+        <p id="message-text" role="status"></p>
+        <button class="text-button" id="retry-button" type="button" hidden>
+          Try again
+        </button>
+      </div>
+    </main>
+
+    <template id="standings-template">
+      <section class="standings" aria-label="Faction standings">
+        <div class="standings-heading mono">
+          <span class="live-label"
+            ><i aria-hidden="true"></i>
+            <span data-split-label>Live split</span></span
+          >
+          <span data-player-count></span>
+        </div>
+        <div class="tug" aria-hidden="true">
+          <span data-tug-fill></span><i></i>
+        </div>
+        <div class="standings-scores mono">
+          <span class="sun-text"
+            ><i class="sun-symbol" aria-hidden="true"></i>
+            Sun <b data-sun>–</b></span
+          >
+          <span class="moon-text"
+            ><i class="moon-symbol" aria-hidden="true"></i>
+            Moon <b data-moon>–</b></span
+          >
+        </div>
+        <p class="standing-note">
+          <span data-standing-note></span><strong data-underdog hidden></strong>
+        </p>
+      </section>
+    </template>
+  </body>
+</html>

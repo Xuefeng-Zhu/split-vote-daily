@@ -1,0 +1,124 @@
+html,
+body {
+  min-height: 100%;
+  background: var(--paper);
+}
+
+.feed {
+  display: grid;
+  grid-template-rows: auto minmax(72px, 1fr) auto auto;
+  gap: clamp(7px, 2.8vh, 13px);
+  width: min(100%, 540px);
+  min-height: 100vh;
+  margin-inline: auto;
+  padding: 11px clamp(12px, 4vw, 22px) 12px;
+}
+
+.feed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+.feed-header .split-mark {
+  width: 14px;
+  height: 14px;
+}
+
+.feed-poster {
+  display: grid;
+  min-height: 72px;
+  max-height: 145px;
+  place-items: center;
+}
+
+.feed-poster h1 {
+  z-index: 1;
+  padding: 0.1em 0.34em 0.15em 0.27em;
+  border: 1px solid #fff0c47a;
+  background: #221a35;
+  box-shadow: 0 0 0 4px #30224259;
+  font: 900 clamp(32px, 10vw, 59px) / 1 var(--display);
+  letter-spacing: -0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.feed-poster h1 span {
+  color: var(--sun);
+}
+.feed-poster .poster-symbol {
+  width: 15px;
+  height: 15px;
+}
+.feed-poster .poster-symbol.sun-symbol {
+  left: 11%;
+}
+.feed-poster .poster-symbol.moon-symbol {
+  right: 11%;
+}
+
+.feed-community {
+  display: grid;
+  gap: 8px;
+}
+.feed-stakes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.feed-stakes p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 5px 6px;
+}
+
+.feed-winner {
+  color: var(--muted);
+  font-size: 11px;
+}
+.feed-actions {
+  display: grid;
+  gap: 4px;
+}
+.feed-actions .primary {
+  min-height: 42px;
+}
+.feed-actions .text-button {
+  justify-self: center;
+  min-height: 24px;
+}
+
+@media (max-height: 320px) {
+  .feed {
+    grid-template-rows: auto minmax(60px, 1fr) auto auto;
+    gap: 7px;
+    padding-block: 8px;
+  }
+  .feed-poster {
+    min-height: 60px;
+  }
+  .feed-actions:has(.text-button:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 9px;
+    align-items: center;
+  }
+  .feed-actions .text-button {
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  .feed-community {
+    gap: 5px;
+  }
+  .feed .standing-note {
+    min-height: 15px;
+  }
+}
