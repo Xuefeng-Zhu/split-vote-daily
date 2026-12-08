@@ -11,8 +11,8 @@ import {
   utcDate,
 } from '../shared/api.ts'
 import {
+  currentDay,
   getCommunity,
-  getDay,
   getPlayer,
   getResult,
   PlayError,
@@ -92,7 +92,7 @@ async function route(req: IncomingMessage, rsp: ServerResponse) {
         community: await getCommunity(date),
       })
     if ('error' in input) throw input.error
-    const day = await getDay(date)
+    const day = await currentDay(date)
     if (!day) return fail(rsp, 404, 'Split Vote puzzle not found.')
     const name = username || (await reddit.getCurrentUsername())
     if (!name)
@@ -111,7 +111,7 @@ async function route(req: IncomingMessage, rsp: ServerResponse) {
       ),
     )
   }
-  const day = await getDay(date)
+  const day = await currentDay(date)
   if (!day) return fail(rsp, 404, 'Split Vote puzzle not found.')
 
   switch (endpoint) {

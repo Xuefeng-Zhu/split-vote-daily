@@ -347,3 +347,11 @@ export async function submitResult(
     },
   )
 }
+
+/** Reads a day, regenerating a stored older version once (e.g. after a rules change). */
+export async function currentDay(date: string) {
+  const day = await getDay(date)
+  if (!day || day.version === 3) return day
+  await ensureDay(date)
+  return getDay(date)
+}
