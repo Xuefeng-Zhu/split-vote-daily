@@ -9,7 +9,7 @@ export const ROUTES = {
   sun: {moveLimit: 5, multiplier: 1},
   moon: {moveLimit: 9, multiplier: 1.5},
 }
-export const UNDERDOG_MULTIPLIER = 1.5
+export const UNDERDOG_MULTIPLIER = 1.2
 export const TIME_LIMIT_MS = 45_000
 
 export type Tile = {shape: 'straight' | 'elbow'; rotation: number; turn: 1 | -1}

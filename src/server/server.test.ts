@@ -462,7 +462,7 @@ test('concurrent votes recompute the underdog and lead flip against the committe
   const base = 1200 - moonTurns.length * 45 - 10 * 6
   assert.equal(
     flippers[0]?.result.score,
-    Math.round(base * ROUTES.moon.multiplier * 1.5),
+    Math.round(base * ROUTES.moon.multiplier * 1.2),
   )
   assert.equal(votes.filter(({result}) => result.underdog).length, 1)
   const combined = votes.reduce((sum, {result}) => sum + result.score, 0)
