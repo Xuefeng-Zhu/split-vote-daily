@@ -10,12 +10,14 @@ export const ROUTES = {
   moon: {moveLimit: 9, multiplier: 1.5},
 }
 export const UNDERDOG_MULTIPLIER = 1.2
-export const TIME_LIMIT_MS = 45_000
+export const TIME_LIMIT_MS = 60_000
 
 export type Tile = {shape: 'straight' | 'elbow'; rotation: number; turn: 1 | -1}
 export type Puzzle = {
   date: string
   yesterdayWinner: Faction
+  /** false on a quiet day (no votes): no twist, so a fresh sub starts fair */
+  twist?: boolean
   source: number
   gates: Record<Faction, number>
   tiles: Tile[]
@@ -68,7 +70,7 @@ export function scoringFaction(faction: Faction | null, moves: number) {
 }
 
 export function visibleTiles(puzzle: Puzzle, path: readonly number[]) {
-  if (puzzle.yesterdayWinner !== 'moon') return null
+  if (puzzle.yesterdayWinner !== 'moon' || puzzle.twist === false) return null
   const visible = new Set<number>()
   for (const index of [puzzle.source, ...path]) {
     visible.add(index)
@@ -174,7 +176,11 @@ function directionTo(index: number, adjacent: number) {
   return direction
 }
 
-export function generatePuzzle(date: string, yesterdayWinner: Faction): Puzzle {
+export function generatePuzzle(
+  date: string,
+  yesterdayWinner: Faction,
+  twist = true,
+): Puzzle {
   const random = seededRandom(`board/v2/${date}`)
   function pick<T>(items: readonly T[]): T {
     const item = items[Math.floor(random() * items.length)]
@@ -220,7 +226,8 @@ export function generatePuzzle(date: string, yesterdayWinner: Faction): Puzzle {
       const entry = directionTo(index, previous)
       const exit = next === undefined ? NORTH : directionTo(index, next)
       const tile = tileFor(entry, exit)
-      if (index === special && yesterdayWinner === 'sun') tile.turn = -1
+      if (index === special && twist && yesterdayWinner === 'sun')
+        tile.turn = -1
       return {index, tile, scramble: 0}
     })
 
@@ -246,6 +253,7 @@ export function generatePuzzle(date: string, yesterdayWinner: Faction): Puzzle {
   return {
     date,
     yesterdayWinner,
+    twist,
     source,
     gates,
     tiles,

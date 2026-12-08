@@ -61,7 +61,7 @@ let screen: (typeof screens)[number] = 'start'
 let attemptKey: string | undefined
 let deadline = 0
 let clockInterval = 0
-let lastSeconds = 45
+let lastSeconds = 60
 let turns: number[] = []
 let angles: number[] = []
 let buttons: HTMLButtonElement[] = []
@@ -104,8 +104,20 @@ function showMessage(message = '', action: (() => void) | null = null) {
   retry = action
 }
 
-function updateTwist({yesterday}: Today) {
+function updateTwist({yesterday, puzzle}: Today) {
   const {faction} = yesterday
+  if (puzzle.twist === false) {
+    const calm = document.createElement('strong')
+    calm.textContent = 'Fresh circuit.'
+    element('start-twist').dataset.theme = ''
+    element('play-twist').dataset.theme = ''
+    element('start-twist').replaceChildren(
+      calm,
+      " No twist today. Your votes decide tomorrow's.",
+    )
+    element('play-twist').textContent = 'No twist today. All tiles turn right.'
+    return
+  }
   const name = document.createElement('strong')
   name.textContent = `${winnerText(yesterday)} yesterday.`
   const rule =
@@ -314,7 +326,7 @@ function resume({startedAt, serverNow}: Attempt) {
   const faction = scoringFaction(paintBoard(), turns.length)
   updateRoutes(faction)
   show('play')
-  lastSeconds = 45
+  lastSeconds = 60
   clockInterval = window.setInterval(updateClock, 160)
   updateClock()
   if ((faction || turns.length === puzzle.moveLimit) && !pending)

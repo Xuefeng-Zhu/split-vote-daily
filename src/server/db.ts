@@ -22,7 +22,7 @@ import {
   seededRandom,
 } from '../shared/puzzle.ts'
 
-type Day = {version: 2; puzzle: Puzzle; yesterday: Winner}
+type Day = {version: 2 | 3; puzzle: Puzzle; yesterday: Winner}
 type Player = {id: T2; name: string}
 const dayKey = (date: string) => `sv:day:${date}`
 const totalsKey = (date: string) => `${dayKey(date)}:totals`
@@ -146,14 +146,20 @@ export const getDay = async (date: string) =>
   decode<Day>(await redis.get(dayKey(date)))
 
 export async function ensureDay(date: string) {
-  if (await getDay(date)) return
+  const existing = await getDay(date)
+  if (existing?.version === 3) return
   const yesterday = await settleDay(shiftDate(date, -1))
   const day: Day = {
-    version: 2,
-    puzzle: generatePuzzle(date, yesterday.faction),
+    version: 3,
+    puzzle: generatePuzzle(
+      date,
+      yesterday.faction,
+      yesterday.reason !== 'quiet',
+    ),
     yesterday,
   }
-  await setIfMissing(dayKey(date), JSON.stringify(day))
+  if (existing) await redis.set(dayKey(date), JSON.stringify(day))
+  else await setIfMissing(dayKey(date), JSON.stringify(day))
 }
 
 export const getResult = async (date: string, user: T2) =>
